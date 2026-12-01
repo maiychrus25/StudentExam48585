@@ -1,0 +1,4 @@
+<resources>
+    <style name="Base.Theme.StudentExam44858" parent="Theme.Material3.DayNight.NoActionBar" />
+    <style name="Theme.StudentExam44858" parent="Base.Theme.StudentExam44858" />
+</resources>
