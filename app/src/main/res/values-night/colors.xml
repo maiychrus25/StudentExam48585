@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page_bg">#141218</color>
+    <color name="list_page_bg">#141218</color>
+    <color name="form_card_bg">#262130</color>
+    <color name="input_bg">#1D1924</color>
+    <color name="input_stroke">#938F99</color>
+    <color name="dish_card_bg">#1F1B26</color>
+    <color name="dish_card_stroke">#383244</color>
+    <color name="form_title">#D0BCFF</color>
+    <color name="text_primary">#F2ECF9</color>
+    <color name="text_secondary">#CAC4D0</color>
+    <color name="dish_price">#FF8A80</color>
+    <color name="submit_button_bg">#D0BCFF</color>
+    <color name="submit_button_text">#251447</color>
+    <color name="cart_button_bg">#FB923C</color>
+    <color name="cart_button_text">#1F1206</color>
+    <color name="error_text">#FFB4AB</color>
+</resources>

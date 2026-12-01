@@ -1,3 +1,19 @@
 <resources>
     <string name="app_name">StudentExam44858</string>
+    <string name="form_title">Nhập thông tin\nmón ăn</string>
+    <string name="label_dish_name">Tên món ăn</string>
+    <string name="hint_dish_name">Nhập tên món ăn</string>
+    <string name="label_dish_description">Mô tả món ăn</string>
+    <string name="hint_dish_description">Nhập mô tả</string>
+    <string name="label_dish_price">Giá món ăn</string>
+    <string name="hint_dish_price">Nhập giá</string>
+    <string name="action_submit">Gửi thông tin</string>
+    <string name="action_add_to_cart">Thêm vào giỏ</string>
+    <string name="action_back">Back</string>
+    <string name="price_display_format">Giá: %1$s</string>
+    <string name="added_to_cart_format">Đã thêm %1$s vào giỏ</string>
+    <string name="error_required_field">Vui lòng nhập đầy đủ thông tin</string>
+    <string name="error_required_summary">Vui lòng nhập đầy đủ thông tin món ăn</string>
+    <string name="error_price_field">Giá món ăn phải là số</string>
+    <string name="error_price_summary">Giá món ăn phải là số hợp lệ</string>
 </resources>

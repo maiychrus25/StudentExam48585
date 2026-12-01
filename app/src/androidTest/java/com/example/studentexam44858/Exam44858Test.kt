@@ -75,7 +75,7 @@ class Exam44858Test {
             onView(withId(R.id.tvValidationError)).check(matches(withText("Giá món ăn phải là số hợp lệ")))
 
             scenario.onActivity { activity ->
-                assertEquals(0, DishDatabase(activity).getAllDishes().size)
+                assertEquals(0, readDishCount(activity))
                 assertTrue(currentResumedActivity() is MainActivity)
             }
         }
@@ -92,14 +92,14 @@ class Exam44858Test {
 
             val listActivity = waitForResumedDishListActivity()
             assertDishRow(listActivity, 0, "Cupcake Kem Dâu", "Mô tả ngắn về món ăn thơm ngon", "Giá: 100,000đ")
-            assertEquals(1, DishDatabase(listActivity).getAllDishes().size)
+            assertEquals(1, readDishCount(listActivity))
 
             // Recreate Window 02 (rotation / config change) -> must NOT insert duplicate row!
             InstrumentationRegistry.getInstrumentation().runOnMainSync {
                 listActivity.recreate()
             }
             val recreatedListActivity = waitForResumedDishListActivity()
-            assertEquals(1, DishDatabase(recreatedListActivity).getAllDishes().size)
+            assertEquals(1, readDishCount(recreatedListActivity))
             assertDishRow(recreatedListActivity, 0, "Cupcake Kem Dâu", "Mô tả ngắn về món ăn thơm ngon", "Giá: 100,000đ")
 
             finishRemainingDishListActivities()
@@ -135,9 +135,18 @@ class Exam44858Test {
 
             val secondWindowTwo = waitForResumedDishListActivity()
             assertSame("Existing DishListActivity instance must be reused", firstWindowTwo, secondWindowTwo)
-            assertEquals(2, DishDatabase(secondWindowTwo).getAllDishes().size)
+            assertEquals(2, readDishCount(secondWindowTwo))
             assertDishRow(secondWindowTwo, 0, "Món Số 1", "Mô tả món số 1", "Giá: 55,000đ")
             assertDishRow(secondWindowTwo, 1, "Món Số 2", "Mô tả món số 2", "Giá: 125,000đ")
+
+            // Recreate after receiving 2nd dish via onNewIntent -> must NOT re-insert Dish 1!
+            InstrumentationRegistry.getInstrumentation().runOnMainSync {
+                secondWindowTwo.recreate()
+            }
+            val recreatedAfterSecond = waitForResumedDishListActivity()
+            assertEquals(2, readDishCount(recreatedAfterSecond))
+            assertDishRow(recreatedAfterSecond, 0, "Món Số 1", "Mô tả món số 1", "Giá: 55,000đ")
+            assertDishRow(recreatedAfterSecond, 1, "Món Số 2", "Mô tả món số 2", "Giá: 125,000đ")
 
             finishRemainingDishListActivities()
         }
@@ -164,9 +173,15 @@ class Exam44858Test {
                 assertTrue("Main root must not overflow horizontally", root.width <= main.window.decorView.width)
             }
 
-            onView(withId(R.id.edDishName)).perform(scrollTo(), replaceText("Bánh Ngọt Pháp"))
-            onView(withId(R.id.edDishDescription)).perform(scrollTo(), replaceText("Bơ lạt thượng hạng nướng giòn"))
-            onView(withId(R.id.edDishPrice)).perform(scrollTo(), replaceText("100000"))
+            onView(withId(R.id.edDishName)).perform(
+                scrollTo(),
+                replaceText("Bánh Ngọt Hoàng Gia Nhân Kem Tươi Nguyên Chất")
+            )
+            onView(withId(R.id.edDishDescription)).perform(
+                scrollTo(),
+                replaceText("Bơ lạt thượng hạng Pháp nướng giòn hai lớp kèm sốt dâu rừng tự nhiên")
+            )
+            onView(withId(R.id.edDishPrice)).perform(scrollTo(), replaceText("15000000000"))
             closeSoftKeyboard()
             onView(withId(R.id.btnSubmit)).perform(scrollTo(), click())
 
@@ -185,23 +200,36 @@ class Exam44858Test {
                 val btnCart = row.findViewById<Button>(R.id.btnAddToCart)
                 val btnBack = listActivity.findViewById<Button>(R.id.btnBack)
 
+                assertEquals("Giá: 15,000,000,000đ", tvPrice.text.toString())
                 assertTrue(ColorUtils.calculateContrast(tvName.currentTextColor, cardBg) >= 4.5)
                 assertTrue(ColorUtils.calculateContrast(tvPrice.currentTextColor, cardBg) >= 4.5)
                 assertTrue(ColorUtils.calculateContrast(btnCart.currentTextColor, cartBg) >= 4.5)
                 assertTrue(ColorUtils.calculateContrast(btnBack.currentTextColor, backBg) >= 4.5)
 
                 val nameRect = Rect()
+                val priceRect = Rect()
                 val cartRect = Rect()
                 val backRect = Rect()
                 assertTrue(tvName.getGlobalVisibleRect(nameRect))
+                assertTrue(tvPrice.getGlobalVisibleRect(priceRect))
                 assertTrue(btnCart.getGlobalVisibleRect(cartRect))
                 assertTrue(btnBack.getGlobalVisibleRect(backRect))
                 assertEquals(btnCart.width, cartRect.width())
                 assertEquals(btnBack.width, backRect.width())
-                assertFalse("Text column and Add-to-Cart button must not overlap", Rect.intersects(nameRect, cartRect))
+                assertFalse("Title and Add-to-Cart button must not overlap", Rect.intersects(nameRect, cartRect))
+                assertFalse("Price and Add-to-Cart button must not overlap", Rect.intersects(priceRect, cartRect))
             }
 
             finishRemainingDishListActivities()
+        }
+    }
+
+    private fun readDishCount(activity: Activity): Int {
+        val db = DishDatabase(activity)
+        return try {
+            db.getAllDishes().size
+        } finally {
+            db.close()
         }
     }
 

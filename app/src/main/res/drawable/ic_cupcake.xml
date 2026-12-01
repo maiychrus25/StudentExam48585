@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Cupcake wrapper (teal-cyan) -->
+    <path
+        android:fillColor="#26A69A"
+        android:pathData="M16,36 L48,36 L43,56 L21,56 Z" />
+    <!-- Wrapper stripes -->
+    <path
+        android:fillColor="#80CBC4"
+        android:pathData="M22,36 L25,36 L27,56 L24,56 Z M31,36 L34,36 L34,56 L31,56 Z M40,36 L43,36 L40,56 L37,56 Z" />
+    <!-- Chocolate sponge base -->
+    <path
+        android:fillColor="#5D4037"
+        android:pathData="M14,33 C14,29 50,29 50,33 L48,37 L16,37 Z" />
+    <!-- Pink frosting swirl -->
+    <path
+        android:fillColor="#F48FB1"
+        android:pathData="M14,31 C14,24 22,22 25,22 C26,16 38,16 39,22 C42,22 50,24 50,31 Z" />
+    <!-- Top frosting peak -->
+    <path
+        android:fillColor="#F06292"
+        android:pathData="M22,25 C22,18 42,18 42,25 Z" />
+    <!-- Red cherry on top -->
+    <path
+        android:fillColor="#D32F2F"
+        android:pathData="M32,10 A5,5 0 1,1 31.99,10 Z" />
+</vector>

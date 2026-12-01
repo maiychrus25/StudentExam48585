@@ -40,7 +40,7 @@ typography:
     fontSize: 22sp
   dish-title:
     fontFamily: sans-serif-medium
-    fontSize: 16sp
+    fontSize: 15sp
   body:
     fontFamily: sans-serif
     fontSize: 14sp
@@ -49,7 +49,8 @@ typography:
     fontSize: 13sp
 spacing:
   screen: 16dp
-  card: 16dp
+  form-card: 20dp
+  dish-card: 12dp
   field: 12dp
 rounded:
   form-card: 16dp
